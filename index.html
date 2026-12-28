@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="zb 的个人主页，数据开发工程师，专注数据仓库、ETL 与数据分析。">
-  <title>zb · 个人主页</title>
+  <meta name="description" content="赵波的个人主页，大数据开发工程师，专注数据仓库建设、用户增长数据与数据治理。">
+  <title>赵波 · 个人主页</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -21,22 +21,21 @@
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
       color: var(--text);
-      background: radial-gradient(circle at 15% 15%, #dbeafe 0%, transparent 45%),
-                  radial-gradient(circle at 85% 20%, #ede9fe 0%, transparent 40%),
+      background: radial-gradient(circle at 15% 10%, #dbeafe 0%, transparent 42%),
+                  radial-gradient(circle at 85% 15%, #ede9fe 0%, transparent 38%),
                   linear-gradient(160deg, var(--bg1), var(--bg2));
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 32px 16px;
+      padding: 36px 16px 48px;
     }
     .card {
       width: 100%;
-      max-width: 680px;
+      max-width: 820px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 24px;
       box-shadow: 0 24px 60px rgba(30, 41, 59, 0.12);
-      padding: 40px 36px 32px;
+      padding: 40px 40px 32px;
       animation: rise .6s ease both;
     }
     @keyframes rise {
@@ -46,26 +45,28 @@
     .hero {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
     }
     .avatar {
-      width: 88px;
-      height: 88px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: 1px;
       box-shadow: 0 10px 24px rgba(99, 102, 241, .35);
       flex-shrink: 0;
     }
     .hero-text h1 {
-      font-size: 30px;
+      font-size: 32px;
       line-height: 1.25;
       letter-spacing: 0.5px;
     }
@@ -74,11 +75,11 @@
       align-items: center;
       gap: 6px;
       margin-top: 8px;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
     }
     .role::before {
@@ -88,27 +89,79 @@
       border-radius: 50%;
       background: var(--accent);
     }
-    .section { margin-top: 28px; }
-    .section h2 {
+    .hero-contact {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .hero-contact a { color: var(--accent); text-decoration: none; }
+    .hero-contact a:hover { text-decoration: underline; }
+    .section { margin-top: 30px; }
+    .section > h2 {
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 1.5px;
       color: var(--muted);
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .section p {
+    .section > h2::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    .lead {
       font-size: 15px;
-      line-height: 1.85;
+      line-height: 1.9;
       color: #334155;
     }
+    /* timeline */
+    .timeline { display: flex; flex-direction: column; gap: 14px; }
+    .tl-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .tl-badge {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .tl-body h3 { font-size: 15.5px; margin-bottom: 4px; }
+    .tl-body .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .tl-body .note { font-size: 13.5px; color: #475569; line-height: 1.7; }
+    /* chips */
     .chips { display: flex; flex-wrap: wrap; gap: 10px; }
     .chip {
       padding: 7px 14px;
       border-radius: 10px;
       background: #f1f5f9;
       border: 1px solid var(--border);
-      font-size: 13.5px;
+      font-size: 13px;
       color: #475569;
       transition: all .18s ease;
     }
@@ -118,18 +171,76 @@
       color: var(--accent);
       transform: translateY(-1px);
     }
-    .contact {
+    .skill-list, .eval-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .skill-list li, .eval-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #334155;
+    }
+    .skill-list li::before, .eval-list li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #818cf8;
+    }
+    /* projects */
+    .project {
+      padding: 18px 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .project:last-child { margin-bottom: 0; }
+    .project h3 {
+      font-size: 15.5px;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+    .project ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .project ul li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #475569;
+    }
+    .project ul li::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #c7d2fe;
+    }
+    .contact-row {
       margin-top: 30px;
       padding-top: 22px;
       border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .contact-label { font-size: 13px; color: var(--muted); }
-    .mail {
+    .contact-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -143,56 +254,175 @@
       box-shadow: 0 8px 20px rgba(79, 70, 229, .28);
       transition: transform .18s ease, box-shadow .18s ease;
     }
-    .mail:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(79, 70, 229, .36); }
+    .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(79, 70, 229, .36); }
+    .contact-btn.ghost {
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid #c7d2fe;
+      box-shadow: none;
+    }
     footer {
       margin-top: 22px;
       text-align: center;
       font-size: 12.5px;
       color: #94a3b8;
     }
-    @media (max-width: 520px) {
-      .card { padding: 30px 22px 24px; border-radius: 20px; }
+    @media (max-width: 600px) {
+      .card { padding: 28px 20px 24px; border-radius: 20px; }
       .hero { flex-direction: column; align-items: flex-start; gap: 14px; }
-      .avatar { width: 72px; height: 72px; font-size: 26px; }
-      .hero-text h1 { font-size: 25px; }
-      .contact { flex-direction: column; align-items: flex-start; }
+      .avatar { width: 76px; height: 76px; font-size: 28px; }
+      .hero-text h1 { font-size: 26px; }
+      .hero-contact { margin-left: 0; text-align: left; }
+      .tl-item { padding: 12px; }
     }
   </style>
 </head>
 <body>
   <main class="card">
     <header class="hero">
-      <div class="avatar" aria-hidden="true">ZB</div>
+      <div class="avatar" aria-hidden="true">赵波</div>
       <div class="hero-text">
-        <h1>zb</h1>
-        <span class="role">数据开发</span>
+        <h1>赵波</h1>
+        <span class="role">大数据开发工程师</span>
+      </div>
+      <div class="hero-contact">
+        <span>📍 北京</span>
+        <a href="mailto:13252939686@163.com">✉ 13252939686@163.com</a>
+        <a href="tel:13252939686">📞 13252939686</a>
       </div>
     </header>
 
     <section class="section">
       <h2>关于我</h2>
-      <p>你好，我是 zb，一名数据开发工程师。日常关注数据仓库建设、ETL 流程与数据分析，喜欢把复杂的数据整理成可靠、好用的信息。</p>
+      <p class="lead">大数据开发工程师，硕士毕业于哈尔滨理工大学计算机科学与技术专业，曾任职于美团优选、现就职于滴滴。专注数据仓库建设、用户增长数据体系、客服体验数据重构与数据治理，具备业务数仓从 0 到 1 的建设与运维经验。</p>
     </section>
 
     <section class="section">
-      <h2>技能方向</h2>
-      <div class="chips">
-        <span class="chip">SQL</span>
-        <span class="chip">Hive</span>
-        <span class="chip">Spark</span>
-        <span class="chip">数据仓库建模</span>
-        <span class="chip">ETL</span>
-        <span class="chip">数据治理</span>
-        <span class="chip">数据分析</span>
+      <h2>工作经历</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-badge">滴</div>
+          <div class="tl-body">
+            <h3>滴滴 · 大数据开发工程师</h3>
+            <div class="meta">2023年09月 - 至今 · 北京</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-badge">美</div>
+          <div class="tl-body">
+            <h3>美团优选 · 大数据开发工程师</h3>
+            <div class="meta">2021年04月 - 2023年09月 · 北京</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="contact">
-      <span class="contact-label">联系我：</span>
-      <a class="mail" href="mailto:xxxxx@qq.com">✉ xxxxx@qq.com</a>
+    <section class="section">
+      <h2>教育经历</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-badge">硕</div>
+          <div class="tl-body">
+            <h3>哈尔滨理工大学 · 计算机科学与技术 · 硕士</h3>
+            <div class="meta">2018年09月 - 2021年04月 · 哈尔滨</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-badge">本</div>
+          <div class="tl-body">
+            <h3>大连大学 · 计算机科学与技术 · 本科</h3>
+            <div class="meta">2014年09月 - 2018年06月 · 大连</div>
+            <div class="note">成绩前 5 名，获得各种奖学金</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <footer>© 2026 zb · Personal Homepage</footer>
+    <section class="section">
+      <h2>专业技能</h2>
+      <div class="chips" style="margin-bottom: 14px;">
+        <span class="chip">SQL</span>
+        <span class="chip">Hive</span>
+        <span class="chip">Spark</span>
+        <span class="chip">Python</span>
+        <span class="chip">Pandas</span>
+        <span class="chip">PySpark</span>
+        <span class="chip">数据仓库</span>
+        <span class="chip">ETL</span>
+        <span class="chip">数据治理</span>
+      </div>
+      <ul class="skill-list">
+        <li>熟练掌握 SQL 开发与性能优化方法，熟悉数据仓库实施方法论及整体架构，具备实际业务场景的支撑经验。</li>
+        <li>能够独立完成业务数仓从 0 到 1 的数据建设工作，包括某一方向的体系构建与后续运维。</li>
+        <li>精通数据清洗、处理及数仓建设相关技术，熟练使用 Hive、Spark 等大数据框架，并掌握 Python、Pandas、PySpark 等工具，能够开展日常数据分析工作。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>工作内容</h2>
+
+      <div class="project">
+        <h3>增长数据建设</h3>
+        <ul>
+          <li>主导滴滴主要业务线的用户增长数据建设，涵盖拉新归因、平台新用户分析及网约车大盘监控，通过沉淀拉新策略，为业务提供精准归因分析及 LTV 预测，助力拉新策略优化与目标达成。</li>
+          <li>构建全集团新用户增长分析体系，深入分析跨业务线用户引流，并通过精细化标签圈选，实现全集团用户增长目标。</li>
+          <li>实时监控网约车业务关键转化节点漏斗数据，分析用户流失原因，为业务调整和用户回访提供数据支撑，保障核心业务线稳定发展。</li>
+          <li>负责日常数据优化与治理工作，并深度参与 OneID 逻辑的验证与分析，提升数据质量与一致性。</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h3>客服体验数据重构与服务化</h3>
+        <ul>
+          <li>主导客服体验数据智能方向的数据中间层重构，遵循 3.0 数仓规范迭代核心数据，成功降低数据重复建设度 20%，并收口数据口径，节约成本约 35%。</li>
+          <li>推动 Janus 和 IVR 方向指标服务化，降低用户使用成本，实现指标口径统一，并建立移动监测机制，保障数据准确性与及时性。</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h3>个企微数仓业务建模与治理</h3>
+        <ul>
+          <li>负责优选业务中个企微助手的数据同步、清洗及数据模型设计与开发，构建多维度数据中间层，支撑 GMV 提升策略。</li>
+          <li>参与构建并维护指标体系，搭建多维度、多形式数据看板，助力业务精准定位问题，实现高质量助手运营，使转化率提升，销售额占比达 20%。</li>
+          <li>定期对个企微数仓模型进行治理优化，识别并整合僵尸数据与重复建设的模型，确保数据资产的有效性和效率。</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h3>团长流量 / 用户级流量数据建设与治理</h3>
+        <ul>
+          <li>设计并开发团长流量应用层数据模型，优化埋点信息存储格式，确保后期埋点数据更新的兼容性与可扩展性。</li>
+          <li>统一指标口径并提供统一指标出口，显著降低指标一致性问题发生概率及治理成本。</li>
+          <li>对应用层和中间层数据模型进行治理改造，成功提高重点看板的就绪时间，并降低计算资源及存储成本。</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h3>数仓 UDF 与 PySpark 开发</h3>
+        <ul>
+          <li>开发数仓 UDF 实现前端上报的 SKU 解密处理，确保下游业务无感知加密操作，简化数据使用流程。</li>
+          <li>开发 UDF 更新广告投放素材链接，使业务能够准确查看历史素材信息，支持广告效果分析。</li>
+          <li>利用 PySpark 调用后端接口，获取全量券相关数据，满足业务对券数据深度分析的需求。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>自我评价</h2>
+      <ul class="eval-list">
+        <li>持续学习，责任心强，具备良好的发现、总结与反思能力，乐于迎接挑战，并能适应高强度工作节奏。</li>
+        <li>思维富有逻辑，擅长分析与钻研复杂难题，能够高效、高质量地完成各项任务。</li>
+        <li>具备优秀的沟通协作能力，善于协调团队与个人关系，拥有良好的团队合作精神。</li>
+        <li>学习能力强，能够快速理解、掌握新事物与新技术，并灵活运用于实际工作中。</li>
+      </ul>
+    </section>
+
+    <div class="contact-row">
+      <a class="contact-btn" href="mailto:13252939686@163.com">✉ 发邮件</a>
+      <a class="contact-btn ghost" href="tel:13252939686">📞 13252939686</a>
+    </div>
+
+    <footer>© 2026 赵波 · Personal Homepage</footer>
   </main>
 </body>
 </html>
