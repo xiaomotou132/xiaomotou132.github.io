@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="zb 的个人主页，数据开发工程师，专注数据仓库、ETL 与数据分析。">
+  <title>zb · 个人主页</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg1: #eef2ff;
+      --bg2: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --border: #e2e8f0;
+    }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 15% 15%, #dbeafe 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, #ede9fe 0%, transparent 40%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(30, 41, 59, 0.12);
+      padding: 40px 36px 32px;
+      animation: rise .6s ease both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 24px rgba(99, 102, 241, .35);
+      flex-shrink: 0;
+    }
+    .hero-text h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      letter-spacing: 0.5px;
+    }
+    .role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .role::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .section { margin-top: 28px; }
+    .section h2 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #334155;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: #475569;
+      transition: all .18s ease;
+    }
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: #c7d2fe;
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .contact {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .contact-label { font-size: 13px; color: var(--muted); }
+    .mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, .28);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .mail:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(79, 70, 229, .36); }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    @media (max-width: 520px) {
+      .card { padding: 30px 22px 24px; border-radius: 20px; }
+      .hero { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .avatar { width: 72px; height: 72px; font-size: 26px; }
+      .hero-text h1 { font-size: 25px; }
+      .contact { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="hero">
+      <div class="avatar" aria-hidden="true">ZB</div>
+      <div class="hero-text">
+        <h1>zb</h1>
+        <span class="role">数据开发</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>关于我</h2>
+      <p>你好，我是 zb，一名数据开发工程师。日常关注数据仓库建设、ETL 流程与数据分析，喜欢把复杂的数据整理成可靠、好用的信息。</p>
+    </section>
+
+    <section class="section">
+      <h2>技能方向</h2>
+      <div class="chips">
+        <span class="chip">SQL</span>
+        <span class="chip">Hive</span>
+        <span class="chip">Spark</span>
+        <span class="chip">数据仓库建模</span>
+        <span class="chip">ETL</span>
+        <span class="chip">数据治理</span>
+        <span class="chip">数据分析</span>
+      </div>
+    </section>
+
+    <section class="contact">
+      <span class="contact-label">联系我：</span>
+      <a class="mail" href="mailto:xxxxx@qq.com">✉ xxxxx@qq.com</a>
+    </section>
+
+    <footer>© 2026 zb · Personal Homepage</footer>
+  </main>
+</body>
+</html>
